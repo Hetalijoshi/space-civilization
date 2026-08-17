@@ -1,0 +1,338 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+background:url("C:\Users\hetal\Downloads\blackhole2.jpeg");
+
+background-size:cover;
+
+background-position:center;
+
+font-family:Arial;
+
+position:relative;
+
+color:white;
+
+}
+
+/* Overlay */
+
+.overlay{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.35);
+
+}
+
+/* Moving Stars */
+
+.stars{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+background:url("C:\Users\hetal\Downloads\stars2.jpg");
+
+background-size:cover;
+
+opacity:.4;
+
+animation:moveStars 20s linear infinite;
+
+}
+
+/* Black Hole */
+
+.blackhole{
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+animation:rotateHole 8s linear infinite;
+
+}
+
+.blackhole img{
+
+width:450px;
+
+filter:drop-shadow(0 0 80px #6a00ff);
+
+}
+
+/* Spaceship */
+
+.ship{
+
+position:absolute;
+
+left:80px;
+
+top:55%;
+
+animation:shipPull 10s linear infinite;
+
+}
+
+.ship img{
+
+width:180px;
+
+}
+
+/* Warning */
+
+.warning{
+
+position:absolute;
+
+top:40px;
+
+left:40px;
+
+background:rgba(255,0,0,.15);
+
+border:2px solid red;
+
+padding:20px;
+
+border-radius:12px;
+
+animation:blink 1s infinite;
+
+}
+
+.warning h2{
+
+margin-bottom:10px;
+
+color:red;
+
+}
+
+/* Content */
+
+.content{
+
+position:absolute;
+
+bottom:60px;
+
+width:100%;
+
+text-align:center;
+
+}
+
+.content h1{
+
+font-size:70px;
+
+margin-bottom:20px;
+
+letter-spacing:5px;
+
+}
+
+.content p{
+
+font-size:22px;
+
+width:800px;
+
+max-width:90%;
+
+margin:auto;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+}
+
+button{
+
+padding:18px 45px;
+
+font-size:22px;
+
+background:#7b00ff;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+color:white;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+box-shadow:0 0 40px violet;
+
+}
+
+/* Animations */
+
+@keyframes rotateHole{
+
+0%{
+
+transform:translate(-50%,-50%) rotate(0deg);
+
+}
+
+100%{
+
+transform:translate(-50%,-50%) rotate(360deg);
+
+}
+
+}
+
+@keyframes shipPull{
+
+0%{
+
+left:50px;
+
+transform:scale(1);
+
+}
+
+100%{
+
+left:45%;
+
+transform:scale(.3);
+
+}
+
+}
+
+@keyframes blink{
+
+0%{
+
+opacity:1;
+
+}
+
+50%{
+
+opacity:.3;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes moveStars{
+
+0%{
+
+background-position:0 0;
+
+}
+
+100%{
+
+background-position:-800px 800px;
+
+}
+}
+
+.shake{
+
+animation:shake .3s infinite;
+
+}
+
+@keyframes shake{
+
+0%{
+
+transform:translate(2px,2px);
+
+}
+
+25%{
+
+transform:translate(-2px,2px);
+
+}
+
+50%{
+
+transform:translate(2px,-2px);
+
+}
+
+75%{
+
+transform:translate(-2px,-2px);
+
+}
+
+100%{
+
+transform:translate(2px,2px);
+
+}
+}
+
+.main-nav{
+    position:fixed;
+    top:20px;
+    right:25px;
+    display:flex;
+    gap:10px;
+    z-index:9999;
+}
+
+.main-nav a{
+    padding:10px 15px;
+    color:#00ffff;
+    text-decoration:none;
+    border:1px solid #00ffff;
+    border-radius:8px;
+    background:rgba(0,0,0,.5);
+}
+
+.main-nav a:hover{
+    background:#00ffff;
+    color:#000;
+}

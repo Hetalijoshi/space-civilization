@@ -1,0 +1,406 @@
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+background:linear-gradient(#02030a,#000);
+
+font-family:Arial;
+
+color:white;
+
+position:relative;
+
+}
+
+/* Stars */
+
+.stars{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+background-image:radial-gradient(white 1px,transparent 1px);
+
+background-size:50px 50px;
+
+opacity:.6;
+
+}
+
+/* Earth */
+
+.earth{
+
+width:170px;
+
+height:170px;
+
+border-radius:50%;
+
+background:linear-gradient(#00bfff,#00aa66);
+
+position:absolute;
+
+top:50px;
+
+right:100px;
+
+box-shadow:0 0 40px cyan;
+
+animation:rotateEarth 20s linear infinite;
+
+}
+
+/* Moon Surface */
+
+.moon-ground{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+
+height:220px;
+
+background:#9d9d9d;
+
+border-top-left-radius:50% 40px;
+
+border-top-right-radius:50% 40px;
+
+}
+
+/* Craters */
+
+.moon-ground::before{
+
+content:"";
+
+position:absolute;
+
+width:120px;
+
+height:50px;
+
+background:#7a7a7a;
+
+border-radius:50%;
+
+left:20%;
+
+top:40px;
+
+}
+
+.moon-ground::after{
+
+content:"";
+
+position:absolute;
+
+width:90px;
+
+height:40px;
+
+background:#777;
+
+border-radius:50%;
+
+right:20%;
+
+top:90px;
+
+}
+
+/* Astronaut */
+
+.astronaut{
+
+position:absolute;
+
+bottom:180px;
+
+left:35%;
+
+font-size:90px;
+
+animation:float 2s infinite alternate;
+
+}
+
+/* Flag */
+
+.flag{
+
+position:absolute;
+
+bottom:180px;
+
+right:35%;
+
+font-size:80px;
+
+}
+
+/* Content */
+
+.content{
+
+position:absolute;
+
+top:15%;
+
+left:50%;
+
+transform:translateX(-50%);
+
+text-align:center;
+
+}
+
+.content h1{
+
+font-size:60px;
+
+margin-bottom:15px;
+
+}
+
+.content h3{
+
+font-size:28px;
+
+color:cyan;
+
+margin-bottom:30px;
+
+}
+
+.content p{
+
+width:650px;
+
+max-width:90%;
+
+margin:auto;
+
+font-size:22px;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+}
+
+button{
+
+padding:18px 45px;
+
+font-size:22px;
+
+background:#00bfff;
+
+color:white;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+background:cyan;
+
+transform:scale(1.1);
+
+box-shadow:0 0 30px cyan;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-20px);
+
+}
+
+}
+
+@keyframes rotateEarth{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+}
+
+.main-nav{
+    position:fixed;
+    top:20px;
+    right:25px;
+    display:flex;
+    gap:10px;
+    z-index:9999;
+}
+
+.main-nav a{
+    padding:10px 15px;
+    color:#00ffff;
+    text-decoration:none;
+    border:1px solid #00ffff;
+    border-radius:8px;
+    background:rgba(0,0,0,.5);
+}
+
+.main-nav a:hover{
+    background:#00ffff;
+    color:#000;
+}
+.moon-scene {
+    position: absolute;
+    left: 0;
+    bottom: 120px;
+    width: 100%;
+    height: 250px;
+}
+
+/* KEEP FLAG IN CENTER */
+
+.moon-flag {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    font-size: 75px;
+    z-index: 5;
+}
+
+/* ASTRONAUTS */
+
+.moon-astronaut {
+    position: absolute;
+    bottom: 0;
+    font-size: 65px;
+    z-index: 4;
+}
+
+.astronaut-left {
+    left: 8%;
+    animation: leftAstronaut 5s ease-in-out forwards;
+}
+
+.astronaut-right {
+    right: 8%;
+    animation: rightAstronaut 5s ease-in-out forwards;
+}
+
+
+/* LEFT → RIGHT ARC */
+
+@keyframes leftAstronaut {
+
+    0% {
+        left: 8%;
+        bottom: 0;
+    }
+
+    20% {
+        left: 18%;
+        bottom: 120px;
+    }
+
+    40% {
+        left: 32%;
+        bottom: 190px;
+    }
+
+    50% {
+        left: 50%;
+        bottom: 210px;
+    }
+
+    60% {
+        left: 68%;
+        bottom: 190px;
+    }
+
+    80% {
+        left: 82%;
+        bottom: 120px;
+    }
+
+    100% {
+        left: 90%;
+        bottom: 0;
+    }
+}
+
+
+/* RIGHT → LEFT ARC */
+
+@keyframes rightAstronaut {
+
+    0% {
+        right: 8%;
+        bottom: 0;
+    }
+
+    20% {
+        right: 18%;
+        bottom: 120px;
+    }
+
+    40% {
+        right: 32%;
+        bottom: 190px;
+    }
+
+    50% {
+        right: 50%;
+        bottom: 210px;
+    }
+
+    60% {
+        right: 68%;
+        bottom: 190px;
+    }
+
+    80% {
+        right: 82%;
+        bottom: 120px;
+    }
+
+    100% {
+        right: 90%;
+        bottom: 0;
+    }
+}

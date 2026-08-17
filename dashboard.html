@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mission Control</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <header>
+
+            <h1>🚀 MISSION CONTROL</h1>
+
+            <p>SPACE CIVILIZATION COMMAND CENTER</p>
+
+        </header>
+
+
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div class="card">
+
+                <h3>ACTIVE MISSIONS</h3>
+
+                <strong id="planetCount">0</strong>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>PLANETS EXPLORED</h3>
+
+                <strong id="planetCount">0</strong>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>MISSIONS COMPLETED</h3>
+
+                <strong>12</strong>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>CIVILIZATION LEVEL</h3>
+
+                <strong>09</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Mission Status -->
+
+        <div class="mission-panel">
+
+            <h2>🛰️ ACTIVE MISSIONS</h2>
+
+
+            <div class="mission">
+
+                <span>MARS-07</span>
+
+                <b class="active">● ACTIVE</b>
+
+            </div>
+
+
+            <div class="mission">
+
+                <span>MOON-21</span>
+
+                <b class="complete">● COMPLETE</b>
+
+            </div>
+
+
+            <div class="mission">
+
+                <span>EUROPA-03</span>
+
+                <b class="planning">● PLANNING</b>
+
+            </div>
+
+        </div>
+
+
+        <!-- System Health -->
+
+        <div class="system-panel">
+
+            <h2>⚡ SYSTEM STATUS</h2>
+
+
+            <p>Fuel</p>
+
+            <div class="bar">
+
+                <span style="width:82%"></span>
+
+            </div>
+
+
+            <p>Oxygen</p>
+
+            <div class="bar">
+
+                <span style="width:91%"></span>
+
+            </div>
+
+
+            <p>Communication</p>
+
+            <div class="bar">
+
+                <span style="width:94%"></span>
+
+            </div>
+
+
+            <h3>● ALL SYSTEMS NOMINAL</h3>
+
+        </div>
+
+
+        <button onclick="location.href='earth.html'">
+
+            🌍 RETURN TO SPACE JOURNEY
+
+        </button>
+
+        <a href="civilization.html">
+           🏙️ Civilization
+        </a>
+
+        <a href="profile.html">
+           👨‍🚀 Profile
+        </a>
+
+    </div>
+
+    <script src="data.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

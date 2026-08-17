@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Civilization Builder</title>
+    <link rel="stylesheet" href="civilization.css">
+</head>
+
+<body>
+
+<div class="builder">
+
+    <h1>🏙️ BUILD YOUR CIVILIZATION</h1>
+
+    <label>Planet</label>
+    <select id="planet">
+        <option>Mars</option>
+        <option>Moon</option>
+        <option>Europa</option>
+    </select>
+
+    <label>Population</label>
+    <input type="number" id="population" value="5000">
+
+    <label>Energy Source</label>
+    <select id="energy">
+        <option>Solar</option>
+        <option>Nuclear</option>
+        <option>Fusion</option>
+    </select>
+
+    <label>Food System</label>
+    <select id="food">
+        <option>Hydroponics</option>
+        <option>Vertical Farming</option>
+        <option>Bio Farming</option>
+    </select>
+
+    <label>Technology</label>
+    <select id="technology">
+        <option>Basic</option>
+        <option>Advanced</option>
+        <option>Future</option>
+    </select>
+
+    <button onclick="buildCivilization()">
+        🚀 BUILD CIVILIZATION
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script src="civilization.js"></script>
+
+<button onclick="location.href='dashboard.html'">
+    🛰️ Mission Control
+</button>
+
+<button onclick="location.href='profile.html'">
+    👨‍🚀 Explorer Profile
+</button>
+
+</body>
+</html>

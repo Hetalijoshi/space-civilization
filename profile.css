@@ -1,0 +1,74 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:radial-gradient(circle,#102040,#02030a);
+    color:white;
+    font-family:Arial;
+}
+
+.profile{
+    width:90%;
+    max-width:600px;
+    margin:50px auto;
+    padding:30px;
+    text-align:center;
+    background:rgba(255,255,255,.06);
+    border:1px solid #00ffff;
+    border-radius:20px;
+}
+
+h1{
+    color:#00ffff;
+}
+
+.avatar{
+    font-size:70px;
+    margin:20px;
+}
+
+.profile p{
+    color:#aaa;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-around;
+    margin:30px 0;
+}
+
+.stats b{
+    display:block;
+    font-size:28px;
+    color:#00ffff;
+}
+
+.stats small{
+    color:#aaa;
+}
+
+.badges{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.badges span{
+    padding:10px 15px;
+    border:1px solid #00ffff;
+    border-radius:10px;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 25px;
+    background:transparent;
+    color:#00ffff;
+    border:1px solid #00ffff;
+    border-radius:8px;
+    cursor:pointer;
+}

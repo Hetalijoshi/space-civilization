@@ -1,0 +1,715 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    width: 100%;
+
+    height: 100vh;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background: #000;
+
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+
+/* =================================
+   SPACE BACKGROUND
+================================= */
+
+.space {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        url("../images/return-space.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    animation: spaceZoom 20s ease-in-out infinite alternate;
+
+}
+
+
+@keyframes spaceZoom {
+
+    from {
+
+        transform: scale(1);
+
+    }
+
+    to {
+
+        transform: scale(1.12);
+
+    }
+
+}
+
+
+/* =================================
+   STARS
+================================= */
+
+.stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        radial-gradient(
+            white 1px,
+            transparent 1px
+        );
+
+    background-size: 60px 60px;
+
+    opacity: .5;
+
+    animation: starMove 15s linear infinite;
+
+}
+
+
+@keyframes starMove {
+
+    from {
+
+        background-position:
+            0 0;
+
+    }
+
+    to {
+
+        background-position:
+            -600px 600px;
+
+    }
+
+}
+
+
+/* =================================
+   WARP PARTICLES
+================================= */
+
+.warp {
+
+    position: absolute;
+
+    inset: 0;
+
+    perspective: 600px;
+
+    overflow: hidden;
+
+}
+
+
+.warp span {
+
+    position: absolute;
+
+    width: 2px;
+
+    height: 80px;
+
+    background: white;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform-origin: center bottom;
+
+    opacity: 0;
+
+    animation: warpSpeed 3s linear infinite;
+
+}
+
+
+/* Different particle positions */
+
+.warp span:nth-child(1) {
+
+    transform: rotate(10deg);
+
+    animation-delay: .2s;
+
+}
+
+
+.warp span:nth-child(2) {
+
+    transform: rotate(45deg);
+
+    animation-delay: .5s;
+
+}
+
+
+.warp span:nth-child(3) {
+
+    transform: rotate(80deg);
+
+    animation-delay: .8s;
+
+}
+
+
+.warp span:nth-child(4) {
+
+    transform: rotate(120deg);
+
+    animation-delay: 1s;
+
+}
+
+
+.warp span:nth-child(5) {
+
+    transform: rotate(160deg);
+
+    animation-delay: 1.3s;
+
+}
+
+
+.warp span:nth-child(6) {
+
+    transform: rotate(200deg);
+
+    animation-delay: 1.6s;
+
+}
+
+
+.warp span:nth-child(7) {
+
+    transform: rotate(240deg);
+
+    animation-delay: 1.9s;
+
+}
+
+
+.warp span:nth-child(8) {
+
+    transform: rotate(280deg);
+
+    animation-delay: 2.1s;
+
+}
+
+
+.warp span:nth-child(9) {
+
+    transform: rotate(320deg);
+
+    animation-delay: 2.4s;
+
+}
+
+
+.warp span:nth-child(10) {
+
+    transform: rotate(350deg);
+
+    animation-delay: 2.7s;
+
+}
+
+
+@keyframes warpSpeed {
+
+    0% {
+
+        transform-origin:
+            center 300px;
+
+        opacity: 0;
+
+        height: 20px;
+
+    }
+
+    20% {
+
+        opacity: .8;
+
+    }
+
+    100% {
+
+        transform:
+            scale(8);
+
+        opacity: 0;
+
+        height: 150px;
+
+    }
+
+}
+
+
+/* =================================
+   EARTH
+================================= */
+
+.earth {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.08);
+
+    opacity: .3;
+
+    animation:
+        earthApproach 14s
+        ease-in-out
+        forwards;
+
+    z-index: 3;
+
+}
+
+
+.earth img {
+
+    width: 600px;
+
+    filter:
+
+        drop-shadow(
+            0 0 50px
+            rgba(0,180,255,.9)
+        );
+
+    animation:
+        earthRotate 20s
+        linear
+        infinite;
+
+}
+
+
+@keyframes earthApproach {
+
+    0% {
+
+        transform:
+            translate(-50%, -50%)
+            scale(.08);
+
+        opacity: .2;
+
+    }
+
+    60% {
+
+        transform:
+            translate(-50%, -50%)
+            scale(.45);
+
+        opacity: .8;
+
+    }
+
+    100% {
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+@keyframes earthRotate {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* =================================
+   SPACESHIP
+================================= */
+
+.ship {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 18%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 5;
+
+    animation:
+        shipTravel 8s
+        ease-in-out
+        forwards;
+
+}
+
+
+.ship img {
+
+    width: 180px;
+
+    filter:
+
+        drop-shadow(
+            0 0 25px cyan
+        );
+
+}
+
+
+@keyframes shipTravel {
+
+    0% {
+
+        bottom: -200px;
+
+        transform:
+            translateX(-50%)
+            scale(.5);
+
+    }
+
+    50% {
+
+        bottom: 35%;
+
+        transform:
+            translateX(-50%)
+            scale(.8);
+
+    }
+
+    100% {
+
+        bottom: 15%;
+
+        transform:
+            translateX(-50%)
+            scale(.5);
+
+    }
+
+}
+
+
+/* =================================
+   CONTENT
+================================= */
+
+.content {
+
+    position: absolute;
+
+    z-index: 10;
+
+    top: 12%;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 800px;
+
+    max-width: 90%;
+
+    text-align: center;
+
+}
+
+
+.mission {
+
+    display: inline-block;
+
+    padding: 8px 20px;
+
+    border: 1px solid cyan;
+
+    border-radius: 30px;
+
+    color: cyan;
+
+    letter-spacing: 4px;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.content h1 {
+
+    font-size: 65px;
+
+    letter-spacing: 6px;
+
+    text-shadow:
+
+        0 0 15px cyan,
+
+        0 0 40px cyan;
+
+    margin-bottom: 25px;
+
+}
+
+
+.content p {
+
+    font-size: 20px;
+
+    line-height: 1.8;
+
+    color: #dcecff;
+
+    margin-bottom: 35px;
+
+}
+
+
+button {
+
+    padding: 17px 40px;
+
+    border-radius: 50px;
+
+    border: 1px solid cyan;
+
+    background:
+
+        rgba(0,255,255,.08);
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: .4s;
+
+}
+
+
+button:hover {
+
+    transform: scale(1.08);
+
+    background: cyan;
+
+    color: black;
+
+    box-shadow:
+
+        0 0 30px cyan,
+
+        0 0 70px cyan;
+
+}
+
+
+/* =================================
+   COMPLETE SCREEN
+================================= */
+
+.complete {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #031827,
+            #000
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+
+        opacity 2s ease;
+
+}
+
+
+.complete.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+
+.complete-box {
+
+    width: 700px;
+
+    max-width: 90%;
+
+}
+
+
+.earth-icon {
+
+    font-size: 80px;
+
+    margin-bottom: 20px;
+
+    animation:
+        earthFloat 3s
+        ease-in-out
+        infinite alternate;
+
+}
+
+
+@keyframes earthFloat {
+
+    from {
+
+        transform:
+            translateY(0);
+
+    }
+
+    to {
+
+        transform:
+            translateY(-15px);
+
+    }
+
+}
+
+
+.complete h1 {
+
+    font-size: 60px;
+
+    letter-spacing: 7px;
+
+    color: cyan;
+
+    text-shadow:
+
+        0 0 20px cyan,
+
+        0 0 50px cyan;
+
+}
+
+
+.complete p {
+
+    margin-top: 25px;
+
+    font-size: 20px;
+
+    line-height: 1.8;
+
+    color: #d8eaff;
+
+}
+
+
+.line {
+
+    width: 200px;
+
+    height: 2px;
+
+    background: cyan;
+
+    margin: 30px auto;
+
+    box-shadow: 0 0 15px cyan;
+
+}
+
+
+.complete h3 {
+
+    font-size: 24px;
+
+    font-weight: normal;
+
+    color: white;
+
+    margin-bottom: 20px;
+
+}

@@ -1,0 +1,596 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+font-family:Arial;
+
+background:url("../images/mars-bg.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+position:relative;
+
+color:white;
+
+}
+
+.overlay{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+background:rgba(60,20,0,.25);
+
+}
+
+/* Dust Storm */
+
+.dust{
+
+position:absolute;
+
+width:250%;
+
+height:140px;
+
+background:rgba(255,180,120,.08);
+
+filter:blur(18px);
+
+bottom:120px;
+
+animation:dustMove 14s linear infinite;
+
+}
+
+.dust2{
+
+bottom:260px;
+
+animation-duration:18s;
+
+opacity:.5;
+
+}
+
+@keyframes dustMove{
+
+0%{
+
+transform:translateX(-35%);
+
+}
+
+100%{
+
+transform:translateX(10%);
+
+}
+
+}
+
+/* Rover */
+
+.rover{
+
+position:absolute;
+
+bottom:110px;
+
+left:-260px;
+
+animation:roverMove 18s linear infinite;
+
+}
+
+.rover img{
+
+width:240px;
+
+}
+
+@keyframes roverMove{
+
+0%{
+
+left:-260px;
+
+}
+
+100%{
+
+left:110%;
+
+}
+
+}
+
+/* Astronaut */
+
+.astronaut{
+
+position:absolute;
+
+right:140px;
+
+bottom:110px;
+
+animation:astronautFloat 3s infinite alternate;
+
+}
+
+.astronaut img{
+
+width:170px;
+
+}
+
+@keyframes astronautFloat{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+100%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+/* Greenhouse */
+
+.greenhouse{
+
+position:absolute;
+
+left:120px;
+
+bottom:120px;
+
+}
+
+.greenhouse img{
+
+width:270px;
+
+}
+
+/* Station */
+
+.station{
+
+position:absolute;
+
+right:360px;
+
+bottom:130px;
+
+}
+
+.station img{
+
+width:320px;
+
+}
+
+/* Text */
+
+.content{
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+width:900px;
+
+max-width:90%;
+
+}
+
+.content h1{
+
+font-size:70px;
+
+letter-spacing:5px;
+
+margin-bottom:20px;
+
+}
+
+.content h3{
+
+font-size:30px;
+
+color:#ffd27f;
+
+margin-bottom:30px;
+
+}
+
+.content p{
+
+font-size:22px;
+
+line-height:1.8;
+
+margin-bottom:45px;
+
+}
+
+button{
+
+padding:18px 45px;
+
+font-size:22px;
+
+background:#ff5b2e;
+
+color:white;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+background:#ff7b55;
+
+transform:scale(1.08);
+
+box-shadow:0 0 30px #ff5b2e;
+
+}
+
+/* Mars Status Panel */
+
+.mars-status {
+    position: fixed;
+    left: 25px;
+    top: 100px;
+    width: 230px;
+    padding: 20px;
+
+    background: rgba(10, 5, 5, 0.75);
+    color: white;
+
+    border: 1px solid rgba(255, 120, 50, 0.6);
+    border-radius: 15px;
+
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.mars-status h2 {
+    color: #ff8c42;
+    font-size: 18px;
+}
+
+.mars-status p {
+    margin: 12px 0 5px;
+}
+
+.mars-status p span {
+    float: right;
+}
+
+.bar {
+    height: 6px;
+    background: #333;
+    border-radius: 10px;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: #ff8c42;
+    border-radius: 10px;
+}
+
+.mars-status h3 {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.score {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #00ffff;
+}
+/* =================================
+   AI BUTTON
+================================= */
+
+.ai-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: rgba(0, 20, 35, 0.8);
+
+    color: white;
+
+    font-size: 25px;
+
+    border: 1px solid #00ffff;
+
+    cursor: pointer;
+
+    z-index: 5000;
+
+    box-shadow: 0 0 15px rgba(0,255,255,0.4);
+
+    transition: 0.3s;
+}
+
+.ai-button:hover {
+    transform: scale(1.1);
+
+    box-shadow:
+        0 0 25px rgba(0,255,255,0.8);
+}
+
+
+/* =================================
+   AI WINDOW
+================================= */
+
+.ai-box {
+    display: none;
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 95px;
+
+    width: 300px;
+
+    padding: 22px;
+
+    background: rgba(5,10,25,0.95);
+
+    color: white;
+
+    border: 1px solid #00ffff;
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(12px);
+
+    z-index: 5001;
+
+    box-shadow:
+        0 0 30px rgba(0,255,255,0.2);
+}
+
+.ai-box.show {
+    display: block;
+}
+
+.ai-box h2 {
+    margin: 0;
+
+    color: #00ffff;
+}
+
+.ai-subtitle {
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #aaa;
+}
+
+.ai-data {
+    margin-top: 15px;
+
+    padding: 10px;
+
+    background: rgba(255,255,255,0.05);
+
+    border-radius: 10px;
+}
+
+.ai-data p {
+    margin: 8px 0;
+}
+
+.ai-data b {
+    color: #00ffff;
+}
+
+.ai-box h3 {
+    margin-top: 18px;
+
+    font-size: 12px;
+
+    color: #00ffff;
+
+    letter-spacing: 1px;
+}
+
+.ai-message {
+    line-height: 1.6;
+
+    color: #ddd;
+}
+
+.ai-close {
+    position: absolute;
+
+    right: 12px;
+    top: 10px;
+
+    background: none;
+
+    border: none;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+/* Mission Simulator */
+
+.mission-box {
+
+    position: fixed;
+
+    left: 25px;
+
+    bottom: 25px;
+
+    width: 250px;
+
+    padding: 20px;
+
+    background: rgba(5,10,25,0.85);
+
+    color: white;
+
+    border: 1px solid #00ffff;
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(10px);
+
+    z-index: 4000;
+}
+
+.mission-box h2 {
+
+    font-size: 16px;
+
+    color: #00ffff;
+
+    margin-top: 0;
+}
+
+.mission-box label {
+
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 12px;
+
+    color: #aaa;
+}
+
+.mission-box select,
+.mission-box input {
+
+    width: 100%;
+
+    margin-top: 5px;
+
+}
+
+.mission-box button {
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 10px;
+
+    background: #00ffff;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
+
+
+/* Result */
+
+.mission-result {
+
+    display: none;
+
+    position: fixed;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 350px;
+
+    padding: 25px;
+
+    background: rgba(5,10,25,0.95);
+
+    color: white;
+
+    border: 1px solid #00ffff;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    z-index: 10000;
+}
+
+.main-nav{
+    position:fixed;
+    top:20px;
+    right:25px;
+    display:flex;
+    gap:10px;
+    z-index:9999;
+}
+
+.main-nav a{
+    padding:10px 15px;
+    color:#00ffff;
+    text-decoration:none;
+    border:1px solid #00ffff;
+    border-radius:8px;
+    background:rgba(0,0,0,.5);
+}
+
+.main-nav a:hover{
+    background:#00ffff;
+    color:#000;
+}

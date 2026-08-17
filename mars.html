@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mars Colony</title>
+
+<link rel="stylesheet" href="mars.css">
+<link rel="stylesheet" href="mission.css">
+
+</head>
+
+<body>
+
+    <!-- Mission Simulator -->
+
+<div class="mission-box">
+
+    <h2>🚀 MISSION SIMULATOR</h2>
+
+    <label>Destination</label>
+
+    <select id="destination">
+        <option>Mars</option>
+        <option>Moon</option>
+        <option>alien</option>
+        <option>blackhole</option>
+        <option>earth</option>
+    </select>
+
+
+    <label>Crew</label>
+
+    <input
+        type="number"
+        id="crew"
+        value="8"
+        min="1"
+        max="20">
+
+
+    <label>Fuel</label>
+
+    <input
+        type="range"
+        id="fuel"
+        min="0"
+        max="100"
+        value="85">
+
+    <span id="fuelValue">85%</span>
+
+
+    <label>Risk Level</label>
+
+    <select id="risk">
+
+        <option>Low</option>
+        <option selected>Medium</option>
+        <option>High</option>
+
+    </select>
+
+
+    <button onclick="startMission()">
+        🚀 START MISSION
+    </button>
+
+</div>
+
+
+<!-- Mission Result -->
+
+<div id="missionResult" class="mission-result">
+
+</div>
+    <!-- AI Space Advisor -->
+
+<button class="ai-button" onclick="openAI()">
+    🤖
+</button>
+
+<div id="aiBox" class="ai-box">
+
+    <button class="ai-close" onclick="closeAI()">×</button>
+
+    <h2>🤖 NOVA</h2>
+
+    <p class="ai-subtitle">SPACE AI ADVISOR</p>
+
+    <div class="ai-data">
+
+        <p>🌡️ Temperature: <b>-63°C</b></p>
+        <p>💧 Water: <b>68%</b></p>
+        <p>⚡ Energy: <b>87%</b></p>
+        <p>☢️ Radiation: <b>Medium</b></p>
+
+    </div>
+
+    <h3>AI RECOMMENDATION</h3>
+
+    <p class="ai-message">
+
+        Mars is suitable for early-stage
+        colonization. Water production and
+        radiation protection should be
+        improved before expanding the colony.
+
+    </p>
+
+</div>
+
+    <!-- Mars Civilization Panel -->
+
+<div class="mars-status">
+
+    <h2>🌱 MARS COLONY</h2>
+
+    <p>💧 Water <span>68%</span></p>
+    <div class="bar"><i style="width:68%"></i></div>
+
+    <p>🌾 Food <span>82%</span></p>
+    <div class="bar"><i style="width:82%"></i></div>
+
+    <p>⚡ Energy <span>91%</span></p>
+    <div class="bar"><i style="width:91%"></i></div>
+
+    <p>🫁 Oxygen <span>94%</span></p>
+    <div class="bar"><i style="width:94%"></i></div>
+
+    <h3>CIVILIZATION SCORE</h3>
+
+    <div class="score">84%</div>
+
+</div>
+
+<div class="overlay"></div>
+
+<div class="dust"></div>
+
+<div class="dust dust2"></div>
+
+<div class="astronaut">
+
+<img src="mars-astronaut.png">
+
+</div>
+
+<div class="rover">
+
+<img src="mars-rover.png">
+
+</div>
+
+<div class="greenhouse">
+
+<img src="greenhouse.png">
+
+</div>
+
+<div class="station">
+
+<img src="station.png">
+
+</div>
+
+<section class="content">
+
+<h1>MARS COLONY</h1>
+
+<h3>Human Settlement - Year 2085</h3>
+
+<p>
+
+Welcome to Mars.
+
+Humans have successfully built their first self-sustaining colony.
+
+Robots assist explorers while greenhouses produce fresh food using intelligent farming technologies.
+
+</p>
+
+<a href="asteroid.html">
+
+<button onclick="completeMission('Mars'); location.href='asteroid.html'">
+    🚀 Continue Mission
+</button>
+
+</a>
+
+</section>
+
+<script src="mars.js"></script>
+<script src="mission.js"></script>
+
+<nav class="main-nav">
+
+    <a href="earth.html">🌍 Earth</a>
+
+    <a href="dashboard.html">🛰️ Mission Control</a>
+
+    <a href="civilization.html">🏙️ Civilization</a>
+
+    <a href="profile.html">👨‍🚀 Profile</a>
+
+</nav>
+
+<script src="data.js"></script>
+
+  <link rel="stylesheet" href="chatbot.css">
+    <script src="chatbot.js"></script>
+
+
+</body>
+
+</html>
